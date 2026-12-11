@@ -1,0 +1,12 @@
+name: ecommerce_analytics_warehouse
+config-version: 2
+profile: ecommerce
+
+models:
+  ecommerce_analytics_warehouse:
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

@@ -1,0 +1,44 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+Table orders {
+  order_id varchar [pk]
+  customer_id varchar [unique, not null]
+  order_status varchar
+  order_purchase_timestamp timestamp
+}
+
+Table order_items {
+  order_id varchar
+  order_item_id bigint
+
+  indexes {
+    (order_id, order_item_id) [pk]
+  }
+}
+
+Table customers {
+  customer_id varchar [pk]
+  customer_unique_id varchar
+  customer_zip_code_prefix varchar
+
+}
+
+Table order_payments{
+  order_id varchar
+  payment_sequential bigint
+  payment_type varchar
+
+  indexes {
+    (order_id, payment_sequential) [pk]
+  }
+
+}
+
+Ref: orders.order_id < order_items.order_id
+// 有775笔订单没有商品明细
+
+Ref: orders.order_id < order_payments.order_id
+// 有1笔订单没有支付明细
+
+Ref: customers.customer_id - orders.customer_id
+

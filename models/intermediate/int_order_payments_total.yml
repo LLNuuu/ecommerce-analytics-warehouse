@@ -1,0 +1,7 @@
+models:
+  - name: int_order_payments_total
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique

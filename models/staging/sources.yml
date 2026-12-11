@@ -1,0 +1,45 @@
+sources:
+  - name: olist
+    schema: raw
+    tables:
+      - name: orders
+        columns:
+          - name: order_id
+          - name: order_approved_at
+            data_tests:
+              - parsable_timestamp
+          - name: order_purchase_timestamp
+            data_tests:
+              - parsable_timestamp
+          - name: order_delivered_carrier_date
+            data_tests:
+              - parsable_timestamp
+          - name: order_delivered_customer_date
+            data_tests:
+              - parsable_timestamp
+          - name: order_estimated_delivery_date
+            data_tests:
+              - parsable_timestamp
+      - name: order_items
+        columns:
+          - name: shipping_limit_date
+            data_tests:
+              - parsable_timestamp
+          - name: price
+            data_tests:
+              - parsable_decimal
+          - name: freight_value
+            data_tests:
+              - parsable_decimal
+      - name: order_payments
+        columns:
+          - name: payment_sequential
+            data_tests:
+              - parsable_bigint
+          - name: payment_installments
+            data_tests:
+              - parsable_bigint
+          - name: payment_value
+            data_tests:
+              - parsable_decimal
+      - name: customers

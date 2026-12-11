@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.user.yml
+
+profiles.yml
+data/raw/
+data/warehouse/
+
+target/
+logs/
+dbt_packages/

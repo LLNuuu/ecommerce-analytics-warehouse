@@ -1,0 +1,30 @@
+models:
+  - name: order_reconciliation
+    description: >-
+      Each row represents one order and is uniquely identified by order_id.
+      The model preserves all orders and order statuses from stg_orders.
+      Item and payment records are aggregated separately to order level before being left joined to orders.
+      The reconciliation_difference equals payment_amount minus item_amount minus freight_amount and is NULL if any of these values is missing.
+      The reconciliation_status is matched for an exact zero difference, difference for a non-zero difference, and missing_amount when any required amount is missing.
+      The underlying business causes of non-zero differences remain unconfirmed.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: reconciliation_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "matched"
+                  - "difference"
+                  - "missing_amount"

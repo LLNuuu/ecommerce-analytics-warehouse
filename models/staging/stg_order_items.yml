@@ -1,0 +1,15 @@
+models:
+  - name: stg_order_items
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: order_item_id
+        data_tests:
+          - not_null
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns:
+              - order_id
+              - order_item_id
