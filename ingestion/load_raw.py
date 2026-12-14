@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 import duckdb
 
@@ -27,11 +28,33 @@ def load_raw_data(con, file_path: Path, table_name: str):
 
 if __name__ == "__main__":
 
-    project_root = Path(__file__).resolve().parents[1]
-    data_dir = project_root / "data" / "raw" / "ecommerce"
+    parser = argparse.ArgumentParser()
 
-    target_dir = project_root / "data" / "warehouse"
-    target_dir.mkdir(parents=True, exist_ok=True)
+    project_root = Path(__file__).resolve().parents[1]
+    default_data_dir = project_root / "data" / "raw" / "ecommerce"
+
+    parser.add_argument(
+        "--data-dir", default=default_data_dir, type=Path, help="path to csv files"
+    )
+
+    default_db_path = project_root / "data" / "warehouse" / "ecommerce.duckdb"
+
+    parser.add_argument(
+        "--db-path", default=default_db_path, type=Path, help="path to duckdb file"
+    )
+
+    args = parser.parse_args()
+
+    data_dir = args.data_dir
+
+    if not data_dir.exists():
+        raise FileNotFoundError()
+    if not data_dir.is_dir():
+        raise NotADirectoryError()
+
+    db_path = args.db_path
+
+    db_path.parent.mkdir(parents=True, exist_ok=True)
 
     raw_data = {
         "customers": data_dir / "olist_customers_dataset.csv",
@@ -40,7 +63,7 @@ if __name__ == "__main__":
         "order_payments": data_dir / "olist_order_payments_dataset.csv",
     }
 
-    with duckdb.connect(target_dir / "ecommerce.duckdb") as con:
+    with duckdb.connect(db_path) as con:
         con.execute("BEGIN TRANSACTION")
         try:
             for table_name, file_path in raw_data.items():

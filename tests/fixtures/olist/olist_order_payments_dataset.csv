@@ -1,0 +1,9 @@
+"order_id","payment_sequential","payment_type","payment_installments","payment_value"
+o01,1,credit_card,8,33.01
+o01,2,credit_card,8,69.09
+o02,1,credit_card,8,33.01
+o02,2,credit_card,8,20.00
+o03,1,credit_card,8,
+o03,2,credit_card,8,20.00
+o04,1,credit_card,8,0
+o04,2,credit_card,8,0

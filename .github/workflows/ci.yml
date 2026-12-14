@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.14"
+
+      - name: Install python
+        run: uv python install 3.14
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Prepare dbt profile
+        run: cp profiles.example.yml profiles.yml
+
+      - name: Load fixture data
+        run: |
+          mkdir -p data/warehouse
+          uv run python ingestion/load_raw.py --data-dir tests/fixtures/olist --db-path data/warehouse/ci.duckdb
+
+      - name: Build and test dbt model
+        run: uv run dbt build --profiles-dir . --target ci

@@ -5,3 +5,7 @@ ecommerce:
       type: duckdb
       path: data/warehouse/ecommerce.duckdb
       schema: staging
+    ci:
+      type: duckdb
+      path: data/warehouse/ci.duckdb
+      schema: staging
