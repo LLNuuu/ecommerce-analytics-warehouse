@@ -9,3 +9,10 @@ ecommerce:
       type: duckdb
       path: data/warehouse/ci.duckdb
       schema: staging
+    bq_dev:
+      type: bigquery
+      method: oauth
+      project: jade-ecommerce-analytics
+      dataset: staging
+      location: EU
+      threads: 1
